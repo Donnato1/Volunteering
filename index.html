@@ -6,16 +6,19 @@
   <title>Donnato &amp; Andrea — Operación, Hospitalidad y Crecimiento Digital</title>
   <style>
     :root {
-      --bg: #f6f8f7;
+      --bg: #f3f7f6;
       --surface: #ffffff;
-      --ink: #162226;
-      --muted: #4e6369;
-      --accent: #0f6e68;
-      --accent-dark: #0a4e4a;
-      --accent-soft: #e6f3f2;
-      --border: #dce5e4;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(22, 34, 38, 0.06);
+      --surface-alt: #eef5f4;
+      --ink: #132226;
+      --muted: #496066;
+      --accent: #0b6b64;
+      --accent-dark: #074c47;
+      --accent-soft: #dff1ef;
+      --sand: #c98a3b;
+      --sand-soft: #fbf2e4;
+      --border: #d7e3e1;
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(19, 34, 38, 0.06);
     }
 
     * {
@@ -24,44 +27,69 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top right, rgba(11, 107, 100, 0.09), transparent 42%),
+        radial-gradient(circle at 12% 18%, rgba(201, 138, 59, 0.08), transparent 36%),
+        var(--bg);
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
+      gap: 14px;
+      padding: 13px 0;
       flex-wrap: wrap;
     }
 
     .brand {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1.05rem;
       color: var(--ink);
       text-decoration: none;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
     }
 
     .lang-switch {
@@ -77,8 +105,8 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-weight: 600;
-      font-size: 0.82rem;
+      font-weight: 700;
+      font-size: 0.8rem;
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
@@ -91,33 +119,34 @@
     }
 
     .hero {
-      padding: 56px 0 44px;
+      padding: 54px 0 42px;
     }
 
     .badge {
       display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 6px 12px;
+      background: var(--sand-soft);
+      color: #7c4d12;
+      border: 1px solid rgba(201, 138, 59, 0.28);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 13px;
       border-radius: 999px;
       margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
-      line-height: 1.15;
+      font-size: clamp(2.05rem, 4.4vw, 3.15rem);
+      line-height: 1.13;
       letter-spacing: -0.025em;
       margin-bottom: 16px;
-      max-width: 780px;
+      max-width: 820px;
     }
 
     .hero-sub {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--muted);
-      max-width: 720px;
-      margin-bottom: 28px;
+      max-width: 760px;
+      margin-bottom: 26px;
     }
 
     .cta-row {
@@ -131,11 +160,12 @@
       align-items: center;
       justify-content: center;
       padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.94rem;
       text-decoration: none;
-      transition: transform 0.15s ease, background-color 0.2s ease;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
     }
 
     .btn-primary {
@@ -155,7 +185,7 @@
     }
 
     .btn-secondary:hover {
-      background: #f0f4f3;
+      background: var(--surface-alt);
     }
 
     section {
@@ -163,27 +193,21 @@
     }
 
     .section-title {
-      font-size: 1.55rem;
+      font-size: clamp(1.45rem, 2.6vw, 1.85rem);
       letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
 
     .section-lead {
       color: var(--muted);
-      max-width: 700px;
+      max-width: 760px;
       margin-bottom: 24px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 20px;
     }
 
     .card {
@@ -192,6 +216,8 @@
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
     }
 
     .card h3 {
@@ -202,28 +228,79 @@
 
     .card p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+    }
+
+    .deliverable-tag {
+      display: inline-block;
+      margin-top: auto;
+      padding-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .package-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .package-card.featured {
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbfa 100%);
+    }
+
+    .pkg-pill {
+      align-self: flex-start;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pkg-rooms {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #7c4d12;
+      background: var(--sand-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
     }
 
     .list-clean {
       list-style: none;
-      margin-top: 10px;
+      margin-top: 4px;
     }
 
     .list-clean li {
       position: relative;
-      padding-left: 20px;
+      padding-left: 18px;
       margin-bottom: 8px;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.93rem;
     }
 
     .list-clean li::before {
       content: "•";
       position: absolute;
-      left: 4px;
+      left: 3px;
       color: var(--accent);
-      font-weight: bold;
+      font-weight: 800;
+    }
+
+    .pkg-cta {
+      margin-top: auto;
+      padding-top: 8px;
     }
 
     .contact-box {
@@ -249,18 +326,25 @@
       margin-top: 28px;
       color: var(--muted);
       font-size: 0.88rem;
+    }
+
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+      width: 100%;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .hero {
-        padding-top: 38px;
+        padding-top: 36px;
       }
       .btn {
         width: 100%;
+      }
+      .nav-link {
+        display: none;
       }
     }
   </style>
@@ -269,10 +353,15 @@
   <header>
     <div class="container nav-bar">
       <a href="#" class="brand">Donnato &amp; Andrea</a>
-      <div class="lang-switch" role="group" aria-label="Language selector">
-        <button type="button" class="lang-btn active" data-lang="es">ES</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      <div class="nav-actions">
+        <a href="#quick-wins" class="nav-link" id="nav-wins">Entregables</a>
+        <a href="#packages" class="nav-link" id="nav-packages">Paquetes</a>
+        <a href="#contact" class="nav-link" id="nav-contact">Contacto</a>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
       </div>
     </div>
   </header>
@@ -280,96 +369,145 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="badge" id="hero-badge">Chacahua · Diciembre – Enero · ES / EN / FR</span>
-        <h1 id="hero-title">Operación, hospitalidad y crecimiento digital para tu negocio en pareja.</h1>
+        <span class="badge" id="hero-badge">Chacahua · Costa de Oaxaca · Diciembre – Enero</span>
+        <h1 id="hero-title">Operación en pareja y mejoras comerciales listas en días para tu negocio en la costa.</h1>
         <p class="hero-sub" id="hero-sub">
-          Somos Donnato y Andrea, licenciados en Administración y estudiantes de posgrado en Administración de la Tecnología en la UNAM. Colaboramos con negocios de hospitalidad, turismo y servicios en Chacahua para resolver la operación diaria y mejorar ventas y organización.
+          Somos Donnato y Andrea, licenciados en Administración y estudiantes de posgrado en Administración de la Tecnología en la UNAM. Priorizamos Chacahua en diciembre y enero, manteniendo disponibilidad abierta a lo largo de la costa de Oaxaca para apoyar cabañas, hoteles, restaurantes, escuelas de surf y proyectos locales.
         </p>
         <div class="cta-row">
           <a
             id="cta-whatsapp"
             class="btn btn-primary"
-            href="https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20vi%20su%20p%C3%A1gina%20y%20nos%20interesa%20platicar%20sobre%20una%20colaboraci%C3%B3n%20en%20Chacahua."
+            href="https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20tenemos%20un%20negocio%20en%20la%20costa%20de%20Oaxaca%20y%20nos%20interesa%20revisar%20sus%20paquetes%20de%20colaboraci%C3%B3n."
             target="_blank"
             rel="noopener noreferrer"
-          >Escribir por WhatsApp</a>
-          <a
-            id="cta-email"
-            class="btn btn-secondary"
-            href="mailto:bridgedonnatousa@gmail.com?subject=Colaboraci%C3%B3n%20en%20Chacahua%20%E2%80%94%20Donnato%20%26%20Andrea"
-          >Enviar correo</a>
+          >Cotizar por WhatsApp</a>
+          <a href="#packages" id="cta-packages" class="btn btn-secondary">Ver 3 paquetes de trato</a>
         </div>
       </div>
     </section>
 
     <section id="duo">
       <div class="container">
-        <h2 class="section-title" id="duo-title">Por qué trabajar con nosotros en pareja</h2>
+        <h2 class="section-title" id="duo-title">Por qué una dupla rinde más que una sola persona</h2>
         <p class="section-lead" id="duo-lead">
-          En temporada alta, sumar dos perfiles coordinados evita cuellos de botella y mantiene el ritmo tanto en piso como en la parte administrativa y digital.
+          En temporada alta, los negocios costeros pierden ventas por falta de respuesta rápida, desorden de reservas y saturación en piso. Dos perfiles coordinados cubren la operación diaria sin descuidar el orden y las ventas.
         </p>
         <div class="grid-3">
           <article class="card">
-            <h3 id="duo-1-title">Cobertura continua</h3>
-            <p id="duo-1-desc">Repartimos turnos y frentes de trabajo para que la atención a huéspedes o clientes no se detenga mientras ordenamos reservas, inventarios o mensajes.</p>
+            <h3 id="duo-1-title">Cobertura sin huecos</h3>
+            <p id="duo-1-desc">Uno atiende recepción, huéspedes, mesas o tours mientras el otro ordena mensajes, reservas, registros o presencia digital.</p>
+            <span class="deliverable-tag" id="duo-1-tag">Mayor continuidad en horas pico</span>
           </article>
           <article class="card">
-            <h3 id="duo-2-title">Ejecución rápida</h3>
-            <p id="duo-2-desc">Avanzamos al doble en tareas prácticas de corto plazo: menús o catálogos digitales, ficha en Google Maps, seguimiento por WhatsApp y orden de registros.</p>
+            <h3 id="duo-2-title">Doble velocidad de ejecución</h3>
+            <p id="duo-2-desc">Resolvemos en días lo que a una sola persona le tomaría semanas: catálogos, respuestas rápidas, ficha de mapas y control básico.</p>
+            <span class="deliverable-tag" id="duo-2-tag">Avance visible desde la primera semana</span>
           </article>
           <article class="card">
-            <h3 id="duo-3-title">Atención trilingüe</h3>
-            <p id="duo-3-desc">Nos comunicamos en español, inglés y francés para apoyar la recepción, orientación y cierre de ventas con visitantes locales e internacionales.</p>
+            <h3 id="duo-3-title">Atención ES / EN / FR</h3>
+            <p id="duo-3-desc">Facilitamos el trato con viajeros nacionales e internacionales para dar mejor servicio y cerrar más reservas o consumos.</p>
+            <span class="deliverable-tag" id="duo-3-tag">Menos fricción al atender visitantes</span>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="services">
+    <section id="quick-wins">
       <div class="container">
-        <h2 class="section-title" id="services-title">Cómo podemos sumar a tu negocio</h2>
-        <p class="section-lead" id="services-lead">
-          Adaptamos nuestro apoyo a las necesidades reales de cabañas, hoteles, restaurantes, escuelas de surf y proyectos locales.
+        <h2 class="section-title" id="wins-title">Qué dejamos funcionando en 48 a 72 horas</h2>
+        <p class="section-lead" id="wins-lead">
+          No llegamos solo a "hacer hora": buscamos dejar herramientas prácticas que sigan sirviendo a tu negocio incluso después de nuestra estancia.
         </p>
         <div class="grid-3">
           <article class="card">
-            <h3 id="srv-1-title">Operación y hospitalidad</h3>
-            <p id="srv-1-desc">Apoyo en recepción, coordinación de llegadas y reservas, atención directa a visitantes y orden en el flujo diario del servicio.</p>
+            <h3 id="win-1-title">WhatsApp y reservas ordenadas</h3>
+            <p id="win-1-desc">Respuestas rápidas estructuradas, información clara de tarifas/horarios y seguimiento para no dejar mensajes sin contestar.</p>
+            <span class="deliverable-tag" id="win-1-tag">Entregable: guion + respuestas listas</span>
           </article>
           <article class="card">
-            <h3 id="srv-2-title">Ventas y presencia digital</h3>
-            <p id="srv-2-desc">Mejora de visibilidad en Google Maps y redes, respuestas ágiles por WhatsApp, cotizaciones ordenadas y paquetes o propuestas comerciales claras.</p>
+            <h3 id="win-2-title">Visibilidad y oferta clara</h3>
+            <p id="win-2-desc">Revisión de ficha en Google Maps, menús o catálogos digitales sencillos y paquetes o propuestas fáciles de entender.</p>
+            <span class="deliverable-tag" id="win-2-tag">Entregable: catálogo / ficha actualizada</span>
           </article>
           <article class="card">
-            <h3 id="srv-3-title">Control y orden administrativo</h3>
-            <p id="srv-3-desc">Organización de control de caja, inventarios y flujos sencillos para que los responsables dediquen menos horas a tareas repetitivas.</p>
+            <h3 id="win-3-title">Control diario ligero</h3>
+            <p id="win-3-desc">Hojas o registros simples de caja, movimientos o insumos adaptados al ritmo real de operación en playa.</p>
+            <span class="deliverable-tag" id="win-3-tag">Entregable: plantilla de control diaria</span>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="exchange">
+    <section id="packages">
       <div class="container">
-        <h2 class="section-title" id="exchange-title">Esquema de colaboración (Diciembre – Enero)</h2>
-        <p class="section-lead" id="exchange-lead">
-          Buscamos acuerdos claros, transparentes y adaptados al tamaño y dinámica de cada negocio.
+        <h2 class="section-title" id="packages-title">3 paquetes de colaboración y trato</h2>
+        <p class="section-lead" id="packages-lead">
+          El Paquete 1 considera 1 habitación para la pareja; los Paquetes 2 y 3 consideran 2 habitaciones para mayor comodidad o separación de espacios. En todos los casos acordamos por escrito fechas, alcances y compensación.
         </p>
-        <div class="grid-2">
-          <article class="card">
-            <h3 id="ex-left-title">Lo que ofrecemos</h3>
-            <ul class="list-clean" id="ex-left-list">
-              <li>Compromiso, responsabilidad y coordinación como dupla.</li>
-              <li>Apoyo operativo diario más mejoras prácticas desde los primeros días.</li>
-              <li>Trato cercano con clientes en español, inglés y francés.</li>
+
+        <div class="grid-3">
+          <!-- PAQUETE 1: 1 HABITACION -->
+          <article class="package-card">
+            <span class="pkg-pill" id="p1-pill">Paquete 1 · Operación Base</span>
+            <h3 id="p1-title">Apoyo Operativo + Mejora Rápida</h3>
+            <div class="pkg-rooms" id="p1-rooms">Incluye: 1 habitación para ambos + alimentos</div>
+            <ul class="list-clean" id="p1-list">
+              <li>Cobertura en recepción, atención a huéspedes/clientes y orden diario.</li>
+              <li>Puesta a punto de WhatsApp, menú/catálogo digital o ficha de mapas.</li>
+              <li>Compensación monetaria base moderada o comisión por ventas/reservas cerradas.</li>
             </ul>
+            <div class="pkg-cta">
+              <a
+                id="p1-btn"
+                class="btn btn-secondary"
+                href="https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20nos%20interesa%20conocer%20m%C3%A1s%20del%20Paquete%201%20%281%20habitaci%C3%B3n%29."
+                target="_blank"
+                rel="noopener noreferrer"
+              >Consultar Paquete 1</a>
+            </div>
           </article>
-          <article class="card">
-            <h3 id="ex-right-title">Lo que buscamos acordar</h3>
-            <ul class="list-clean" id="ex-right-list">
-              <li>Espacio para dormir / hospedaje para ambos.</li>
-              <li>Alimentos o apoyo de comidas durante la colaboración.</li>
-              <li>Compensación monetaria base o comisión a negociar según alcance.</li>
+
+          <!-- PAQUETE 2: 2 HABITACIONES -->
+          <article class="package-card featured">
+            <span class="pkg-pill" id="p2-pill">Paquete 2 · Más Solicitado</span>
+            <h3 id="p2-title">Operación + Crecimiento Comercial</h3>
+            <div class="pkg-rooms" id="p2-rooms">Incluye: 2 habitaciones + alimentos</div>
+            <ul class="list-clean" id="p2-list">
+              <li>Gestión operativa coordinada en pareja y atención trilingüe (ES/EN/FR).</li>
+              <li>Estructuración de paquetes, seguimiento comercial y orden de inventarios/caja.</li>
+              <li>Compensación monetaria base + esquema de comisión por reservas o ventas generadas.</li>
             </ul>
+            <div class="pkg-cta">
+              <a
+                id="p2-btn"
+                class="btn btn-primary"
+                href="https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20nos%20interesa%20revisar%20el%20Paquete%202%20%282%20habitaciones%29."
+                target="_blank"
+                rel="noopener noreferrer"
+              >Consultar Paquete 2</a>
+            </div>
+          </article>
+
+          <!-- PAQUETE 3: 2 HABITACIONES -->
+          <article class="package-card">
+            <span class="pkg-pill" id="p3-pill">Paquete 3 · Alto Impacto</span>
+            <h3 id="p3-title">Gestión Integral y Aceleración</h3>
+            <div class="pkg-rooms" id="p3-rooms">Incluye: 2 habitaciones + alimentos</div>
+            <ul class="list-clean" id="p3-list">
+              <li>Supervisión operativa, estandarización de procesos y soporte comercial activo.</li>
+              <li>Diagnóstico exprés de ventas, oferta digital, precios/paquetes y control administrativo.</li>
+              <li>Compensación económica más robusta o porcentaje/bono ligado a resultados acordados.</li>
+            </ul>
+            <div class="pkg-cta">
+              <a
+                id="p3-btn"
+                class="btn btn-secondary"
+                href="https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20nos%20interesa%20platicar%20sobre%20el%20Paquete%203%20%282%20habitaciones%29."
+                target="_blank"
+                rel="noopener noreferrer"
+              >Consultar Paquete 3</a>
+            </div>
           </article>
         </div>
       </div>
@@ -379,23 +517,23 @@
       <div class="container">
         <div class="contact-box">
           <div>
-            <h2 class="section-title" id="contact-title">Platicamos sobre tu negocio</h2>
+            <h2 class="section-title" id="contact-title">¿Qué es lo que más te conviene resolver esta temporada?</h2>
             <p class="section-lead" id="contact-lead" style="margin-bottom: 0;">
-              Escríbenos directamente para revisar fechas, necesidades y esquema de colaboración en Chacahua.
+              Escríbenos con el nombre de tu negocio, ubicación en Chacahua o la costa de Oaxaca, fechas estimadas y qué te gustaría mejorar primero (reservas, atención, ventas o control).
             </p>
           </div>
           <div class="contact-links">
             <a
               id="link-wa"
               class="btn btn-primary"
-              href="https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20me%20gustar%C3%ADa%20platicar%20sobre%20colaborar%20en%20Chacahua."
+              href="https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20quiero%20platicar%20sobre%20una%20colaboraci%C3%B3n%20en%20Chacahua%20%2F%20costa%20de%20Oaxaca."
               target="_blank"
               rel="noopener noreferrer"
             >WhatsApp: +52 56 6086 6306</a>
             <a
               id="link-mail"
               class="btn btn-secondary"
-              href="mailto:bridgedonnatousa@gmail.com?subject=Colaboraci%C3%B3n%20en%20Chacahua%20%E2%80%94%20Donnato%20%26%20Andrea"
+              href="mailto:bridgedonnatousa@gmail.com?subject=Colaboraci%C3%B3n%20en%20Chacahua%20/%20Costa%20de%20Oaxaca%20%E2%80%94%20Donnato%20%26%20Andrea"
             >bridgedonnatousa@gmail.com</a>
           </div>
         </div>
@@ -404,9 +542,9 @@
   </main>
 
   <footer>
-    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; width:100%;">
+    <div class="container footer-inner">
       <span id="footer-left">Donnato &amp; Andrea · Administración &amp; Tecnología (UNAM)</span>
-      <span id="footer-right">ES · EN · FR</span>
+      <span id="footer-right">Chacahua &amp; Costa de Oaxaca · ES · EN · FR</span>
     </div>
   </footer>
 
@@ -415,134 +553,218 @@
       es: {
         langAttr: "es",
         title: "Donnato & Andrea — Operación, Hospitalidad y Crecimiento Digital",
-        badge: "Chacahua · Diciembre – Enero · ES / EN / FR",
-        heroTitle: "Operación, hospitalidad y crecimiento digital para tu negocio en pareja.",
-        heroSub: "Somos Donnato y Andrea, licenciados en Administración y estudiantes de posgrado en Administración de la Tecnología en la UNAM. Colaboramos con negocios de hospitalidad, turismo y servicios en Chacahua para resolver la operación diaria y mejorar ventas y organización.",
-        ctaWa: "Escribir por WhatsApp",
-        ctaMail: "Enviar correo",
-        duoTitle: "Por qué trabajar con nosotros en pareja",
-        duoLead: "En temporada alta, sumar dos perfiles coordinados evita cuellos de botella y mantiene el ritmo tanto en piso como en la parte administrativa y digital.",
-        duo1Title: "Cobertura continua",
-        duo1Desc: "Repartimos turnos y frentes de trabajo para que la atención a huéspedes o clientes no se detenga mientras ordenamos reservas, inventarios o mensajes.",
-        duo2Title: "Ejecución rápida",
-        duo2Desc: "Avanzamos al doble en tareas prácticas de corto plazo: menús o catálogos digitales, ficha en Google Maps, seguimiento por WhatsApp y orden de registros.",
-        duo3Title: "Atención trilingüe",
-        duo3Desc: "Nos comunicamos en español, inglés y francés para apoyar la recepción, orientación y cierre de ventas con visitantes locales e internacionales.",
-        servicesTitle: "Cómo podemos sumar a tu negocio",
-        servicesLead: "Adaptamos nuestro apoyo a las necesidades reales de cabañas, hoteles, restaurantes, escuelas de surf y proyectos locales.",
-        srv1Title: "Operación y hospitalidad",
-        srv1Desc: "Apoyo en recepción, coordinación de llegadas y reservas, atención directa a visitantes y orden en el flujo diario del servicio.",
-        srv2Title: "Ventas y presencia digital",
-        srv2Desc: "Mejora de visibilidad en Google Maps y redes, respuestas ágiles por WhatsApp, cotizaciones ordenadas y paquetes o propuestas comerciales claras.",
-        srv3Title: "Control y orden administrativo",
-        srv3Desc: "Organización de control de caja, inventarios y flujos sencillos para que los responsables dediquen menos horas a tareas repetitivas.",
-        exchangeTitle: "Esquema de colaboración (Diciembre – Enero)",
-        exchangeLead: "Buscamos acuerdos claros, transparentes y adaptados al tamaño y dinámica de cada negocio.",
-        exLeftTitle: "Lo que ofrecemos",
-        exLeftList: [
-          "Compromiso, responsabilidad y coordinación como dupla.",
-          "Apoyo operativo diario más mejoras prácticas desde los primeros días.",
-          "Trato cercano con clientes en español, inglés y francés."
+        navWins: "Entregables",
+        navPackages: "Paquetes",
+        navContact: "Contacto",
+        badge: "Chacahua · Costa de Oaxaca · Diciembre – Enero",
+        heroTitle: "Operación en pareja y mejoras comerciales listas en días para tu negocio en la costa.",
+        heroSub: "Somos Donnato y Andrea, licenciados en Administración y estudiantes de posgrado en Administración de la Tecnología en la UNAM. Priorizamos Chacahua en diciembre y enero, manteniendo disponibilidad abierta a lo largo de la costa de Oaxaca para apoyar cabañas, hoteles, restaurantes, escuelas de surf y proyectos locales.",
+        ctaWa: "Cotizar por WhatsApp",
+        ctaPackages: "Ver 3 paquetes de trato",
+        duoTitle: "Por qué una dupla rinde más que una sola persona",
+        duoLead: "En temporada alta, los negocios costeros pierden ventas por falta de respuesta rápida, desorden de reservas y saturación en piso. Dos perfiles coordinados cubren la operación diaria sin descuidar el orden y las ventas.",
+        duo1Title: "Cobertura sin huecos",
+        duo1Desc: "Uno atiende recepción, huéspedes, mesas o tours mientras el otro ordena mensajes, reservas, registros o presencia digital.",
+        duo1Tag: "Mayor continuidad en horas pico",
+        duo2Title: "Doble velocidad de ejecución",
+        duo2Desc: "Resolvemos en días lo que a una sola persona le tomaría semanas: catálogos, respuestas rápidas, ficha de mapas y control básico.",
+        duo2Tag: "Avance visible desde la primera semana",
+        duo3Title: "Atención ES / EN / FR",
+        duo3Desc: "Facilitamos el trato con viajeros nacionales e internacionales para dar mejor servicio y cerrar más reservas o consumos.",
+        duo3Tag: "Menos fricción al atender visitantes",
+        winsTitle: "Qué dejamos funcionando en 48 a 72 horas",
+        winsLead: "No llegamos solo a \"hacer hora\": buscamos dejar herramientas prácticas que sigan sirviendo a tu negocio incluso después de nuestra estancia.",
+        win1Title: "WhatsApp y reservas ordenadas",
+        win1Desc: "Respuestas rápidas estructuradas, información clara de tarifas/horarios y seguimiento para no dejar mensajes sin contestar.",
+        win1Tag: "Entregable: guion + respuestas listas",
+        win2Title: "Visibilidad y oferta clara",
+        win2Desc: "Revisión de ficha en Google Maps, menús o catálogos digitales sencillos y paquetes o propuestas fáciles de entender.",
+        win2Tag: "Entregable: catálogo / ficha actualizada",
+        win3Title: "Control diario ligero",
+        win3Desc: "Hojas o registros simples de caja, movimientos o insumos adaptados al ritmo real de operación en playa.",
+        win3Tag: "Entregable: plantilla de control diaria",
+        packagesTitle: "3 paquetes de colaboración y trato",
+        packagesLead: "El Paquete 1 considera 1 habitación para la pareja; los Paquetes 2 y 3 consideran 2 habitaciones para mayor comodidad o separación de espacios. En todos los casos acordamos por escrito fechas, alcances y compensación.",
+        p1Pill: "Paquete 1 · Operación Base",
+        p1Title: "Apoyo Operativo + Mejora Rápida",
+        p1Rooms: "Incluye: 1 habitación para ambos + alimentos",
+        p1List: [
+          "Cobertura en recepción, atención a huéspedes/clientes y orden diario.",
+          "Puesta a punto de WhatsApp, menú/catálogo digital o ficha de mapas.",
+          "Compensación monetaria base moderada o comisión por ventas/reservas cerradas."
         ],
-        exRightTitle: "Lo que buscamos acordar",
-        exRightList: [
-          "Espacio para dormir / hospedaje para ambos.",
-          "Alimentos o apoyo de comidas durante la colaboración.",
-          "Compensación monetaria base o comisión a negociar según alcance."
+        p1Btn: "Consultar Paquete 1",
+        p1Href: "https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20nos%20interesa%20conocer%20m%C3%A1s%20del%20Paquete%201%20%281%20habitaci%C3%B3n%29.",
+        p2Pill: "Paquete 2 · Más Solicitado",
+        p2Title: "Operación + Crecimiento Comercial",
+        p2Rooms: "Incluye: 2 habitaciones + alimentos",
+        p2List: [
+          "Gestión operativa coordinada en pareja y atención trilingüe (ES/EN/FR).",
+          "Estructuración de paquetes, seguimiento comercial y orden de inventarios/caja.",
+          "Compensación monetaria base + esquema de comisión por reservas o ventas generadas."
         ],
-        contactTitle: "Platicamos sobre tu negocio",
-        contactLead: "Escríbenos directamente para revisar fechas, necesidades y esquema de colaboración en Chacahua.",
-        waHref: "https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20me%20gustar%C3%ADa%20platicar%20sobre%20colaborar%20en%20Chacahua.",
-        mailHref: "mailto:bridgedonnatousa@gmail.com?subject=Colaboraci%C3%B3n%20en%20Chacahua%20%E2%80%94%20Donnato%20%26%20Andrea",
-        footerLeft: "Donnato & Andrea · Administración & Tecnología (UNAM)"
+        p2Btn: "Consultar Paquete 2",
+        p2Href: "https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20nos%20interesa%20revisar%20el%20Paquete%202%20%282%20habitaciones%29.",
+        p3Pill: "Paquete 3 · Alto Impacto",
+        p3Title: "Gestión Integral y Aceleración",
+        p3Rooms: "Incluye: 2 habitaciones + alimentos",
+        p3List: [
+          "Supervisión operativa, estandarización de procesos y soporte comercial activo.",
+          "Diagnóstico exprés de ventas, oferta digital, precios/paquetes y control administrativo.",
+          "Compensación económica más robusta o porcentaje/bono ligado a resultados acordados."
+        ],
+        p3Btn: "Consultar Paquete 3",
+        p3Href: "https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20nos%20interesa%20platicar%20sobre%20el%20Paquete%203%20%282%20habitaciones%29.",
+        contactTitle: "¿Qué es lo que más te conviene resolver esta temporada?",
+        contactLead: "Escríbenos con el nombre de tu negocio, ubicación en Chacahua o la costa de Oaxaca, fechas estimadas y qué te gustaría mejorar primero (reservas, atención, ventas o control).",
+        waHref: "https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20quiero%20platicar%20sobre%20una%20colaboraci%C3%B3n%20en%20Chacahua%20%2F%20costa%20de%20Oaxaca.",
+        mailHref: "mailto:bridgedonnatousa@gmail.com?subject=Colaboraci%C3%B3n%20en%20Chacahua%20/%20Costa%20de%20Oaxaca%20%E2%80%94%20Donnato%20%26%20Andrea",
+        footerLeft: "Donnato & Andrea · Administración & Tecnología (UNAM)",
+        footerRight: "Chacahua & Costa de Oaxaca · ES · EN · FR"
       },
       en: {
         langAttr: "en",
         title: "Donnato & Andrea — Operations, Hospitality & Digital Growth",
-        badge: "Chacahua · December – January · ES / EN / FR",
-        heroTitle: "Operations, hospitality, and digital growth for your business as a duo.",
-        heroSub: "We are Donnato and Andrea, graduates in Business Administration and graduate students in Technology Management at UNAM. We partner with hospitality, tourism, and local service businesses in Chacahua to support daily operations and improve sales and organization.",
-        ctaWa: "Message on WhatsApp",
-        ctaMail: "Send email",
-        duoTitle: "Why partner with us as a duo",
-        duoLead: "During peak season, two coordinated teammates prevent bottlenecks and keep service, administration, and digital outreach moving smoothly.",
-        duo1Title: "Continuous coverage",
-        duo1Desc: "We split shifts and workstreams so guest or customer care never pauses while we organize bookings, inventory, or messages.",
-        duo2Title: "Fast execution",
-        duo2Desc: "We move twice as fast on practical short-term wins: digital menus or catalogs, Google Maps setup, WhatsApp follow-up, and clean records.",
-        duo3Title: "Trilingual support",
-        duo3Desc: "We speak Spanish, English, and French to assist with front desk reception, guest guidance, and conversions for local and international visitors.",
-        servicesTitle: "How we add value to your business",
-        servicesLead: "We tailor our support to the real needs of cabins, hotels, restaurants, surf schools, and local ventures.",
-        srv1Title: "Operations & hospitality",
-        srv1Desc: "Support at reception, arrival and reservation coordination, direct guest care, and smoother daily service flow.",
-        srv2Title: "Sales & digital presence",
-        srv2Desc: "Better visibility on Google Maps and social channels, fast WhatsApp replies, structured quotes, and clear offers or packages.",
-        srv3Title: "Administrative organization",
-        srv3Desc: "Practical cash tracking, inventory order, and simple workflows so owners spend less time on repetitive tasks.",
-        exchangeTitle: "Collaboration terms (December – January)",
-        exchangeLead: "We look for clear, fair arrangements tailored to your business size and daily pace.",
-        exLeftTitle: "What we bring",
-        exLeftList: [
-          "Commitment, reliability, and seamless duo coordination.",
-          "Hands-on daily operational help plus practical improvements from day one.",
-          "Welcoming guest communication in Spanish, English, and French."
+        navWins: "Deliverables",
+        navPackages: "Packages",
+        navContact: "Contact",
+        badge: "Chacahua · Oaxaca Coast · December – January",
+        heroTitle: "Duo operations and practical revenue upgrades in days for coastal businesses.",
+        heroSub: "We are Donnato and Andrea, Business Administration graduates and Technology Management graduate students at UNAM. We prioritize Chacahua in December and January, while staying open across the Oaxaca coast for cabins, hotels, restaurants, surf schools, and local ventures.",
+        ctaWa: "Chat on WhatsApp",
+        ctaPackages: "See 3 deal packages",
+        duoTitle: "Why a duo outperforms a single helper",
+        duoLead: "In peak season, coastal businesses lose bookings from slow replies, messy reservations, and floor bottlenecks. Two coordinated teammates keep daily service moving while organizing sales and records.",
+        duo1Title: "Zero coverage gaps",
+        duo1Desc: "One covers reception, guests, tables, or tours while the other organizes messages, bookings, logs, or digital visibility.",
+        duo1Tag: "Stronger coverage during rush hours",
+        duo2Title: "Twice the execution speed",
+        duo2Desc: "We ship in days what takes one person weeks: catalogs, quick replies, map listings, and basic tracking.",
+        duo2Tag: "Visible progress in week one",
+        duo3Title: "ES / EN / FR guest support",
+        duo3Desc: "We help welcome domestic and international visitors smoothly to lift service quality and close more bookings or orders.",
+        duo3Tag: "Less friction with travelers",
+        winsTitle: "What we set up in 48 to 72 hours",
+        winsLead: "We do not show up just to fill hours—we build practical tools your team keeps using after our stay.",
+        win1Title: "Organized WhatsApp & bookings",
+        win1Desc: "Structured quick replies, clear rates/schedules, and follow-up so inquiries do not go cold.",
+        win1Tag: "Deliverable: reply flow + booking notes",
+        win2Title: "Clearer visibility & offers",
+        win2Desc: "Google Maps cleanup, simple digital menus or catalogs, and easy-to-book packages or proposals.",
+        win2Tag: "Deliverable: updated listing / catalog",
+        win3Title: "Lightweight daily tracking",
+        win3Desc: "Simple cash, movement, or supply sheets tailored to real beachside operations.",
+        win3Tag: "Deliverable: daily control sheet",
+        packagesTitle: "3 collaboration & deal packages",
+        packagesLead: "Package 1 includes 1 room for the couple; Packages 2 and 3 include 2 rooms for extra comfort or separation. Dates, scope, and pay terms are always agreed upfront.",
+        p1Pill: "Package 1 · Core Ops",
+        p1Title: "Operational Help + Quick Win",
+        p1Rooms: "Includes: 1 room for both + meals",
+        p1List: [
+          "Front desk/guest support, service flow, and daily organization.",
+          "WhatsApp setup, digital menu/catalog, or map profile cleanup.",
+          "Modest base pay or commission on closed bookings/sales."
         ],
-        exRightTitle: "What we look to agree on",
-        exRightList: [
-          "Accommodation / place to sleep for both of us.",
-          "Meals or food support during our stay.",
-          "Base monetary pay or commission to be agreed based on scope."
+        p1Btn: "Ask about Package 1",
+        p1Href: "https://wa.me/525660866306?text=Hello%20Donnato%20and%20Andrea%2C%20we%20would%20like%20to%20discuss%20Package%201%20%281%20room%29.",
+        p2Pill: "Package 2 · Most Popular",
+        p2Title: "Operations + Commercial Growth",
+        p2Rooms: "Includes: 2 rooms + meals",
+        p2List: [
+          "Coordinated duo operations plus trilingual guest support (ES/EN/FR).",
+          "Package structuring, sales follow-up, and inventory/cash organization.",
+          "Base monetary pay + commission tied to generated bookings or sales."
         ],
-        contactTitle: "Let's talk about your business",
-        contactLead: "Reach out directly to discuss dates, needs, and collaboration terms in Chacahua.",
-        waHref: "https://wa.me/525660866306?text=Hello%20Donnato%20and%20Andrea%2C%20I%20would%20like%20to%20talk%20about%20collaborating%20in%20Chacahua.",
-        mailHref: "mailto:bridgedonnatousa@gmail.com?subject=Collaboration%20in%20Chacahua%20%E2%80%94%20Donnato%20%26%20Andrea",
-        footerLeft: "Donnato & Andrea · Administration & Technology (UNAM)"
+        p2Btn: "Ask about Package 2",
+        p2Href: "https://wa.me/525660866306?text=Hello%20Donnato%20and%20Andrea%2C%20we%20would%20like%20to%20discuss%20Package%202%20%282%20rooms%29.",
+        p3Pill: "Package 3 · High Impact",
+        p3Title: "Full Management & Acceleration",
+        p3Rooms: "Includes: 2 rooms + meals",
+        p3List: [
+          "Operational oversight, process standardization, and active commercial support.",
+          "Rapid sales review, digital offer setup, pricing/packages, and admin control.",
+          "Higher base compensation or revenue share/bonus tied to agreed targets."
+        ],
+        p3Btn: "Ask about Package 3",
+        p3Href: "https://wa.me/525660866306?text=Hello%20Donnato%20and%20Andrea%2C%20we%20would%20like%20to%20discuss%20Package%203%20%282%20rooms%29.",
+        contactTitle: "What should we improve first this season?",
+        contactLead: "Message us with your business name, location in Chacahua or along the Oaxaca coast, target dates, and top priority (bookings, guest care, sales, or tracking).",
+        waHref: "https://wa.me/525660866306?text=Hello%20Donnato%20and%20Andrea%2C%20I%27d%20like%20to%20talk%20about%20collaborating%20in%20Chacahua%20%2F%20Oaxaca%20coast.",
+        mailHref: "mailto:bridgedonnatousa@gmail.com?subject=Collaboration%20in%20Chacahua%20/%20Oaxaca%20Coast%20%E2%80%94%20Donnato%20%26%20Andrea",
+        footerLeft: "Donnato & Andrea · Administration & Technology (UNAM)",
+        footerRight: "Chacahua & Oaxaca Coast · ES · EN · FR"
       },
       fr: {
         langAttr: "fr",
         title: "Donnato & Andrea — Opérations, Hospitalité et Croissance Digitale",
-        badge: "Chacahua · Décembre – Janvier · ES / EN / FR",
-        heroTitle: "Opérations, hospitalité et croissance digitale pour votre activité en binôme.",
-        heroSub: "Nous sommes Donnato et Andrea, diplômés en Administration et étudiants en master de Gestion de la Technologie à l'UNAM. Nous collaborons avec des hébergements, restaurants, écoles de surf et projets locaux à Chacahua pour soutenir le quotidien et renforcer ventes et organisation.",
+        navWins: "Livrables",
+        navPackages: "Formules",
+        navContact: "Contact",
+        badge: "Chacahua · Côte d'Oaxaca · Décembre – Janvier",
+        heroTitle: "Gestion en binôme et leviers commerciaux concrets en quelques jours sur la côte.",
+        heroSub: "Nous sommes Donnato et Andrea, diplômés en Administration et étudiants en master de Gestion de la Technologie à l'UNAM. Nous priorisons Chacahua en décembre et janvier, tout en restant ouverts à toute la côte d'Oaxaca pour cabañas, hôtels, restaurants, écoles de surf et projets locaux.",
         ctaWa: "Écrire sur WhatsApp",
-        ctaMail: "Envoyer un e-mail",
-        duoTitle: "Pourquoi collaborer avec nous en binôme",
-        duoLead: "En haute saison, deux profils coordonnés évitent les blocages et maintiennent le rythme sur le terrain comme sur l'organisation et le numérique.",
-        duo1Title: "Couverture continue",
-        duo1Desc: "Nous répartissons les horaires et les tâches afin que l'accueil reste fluide pendant que nous structurons réservations, stocks ou messages.",
-        duo2Title: "Exécution rapide",
-        duo2Desc: "Nous avançons deux fois plus vite sur des améliorations concrètes : menus ou catalogues numériques, fiche Google Maps, suivi WhatsApp et organisation.",
-        duo3Title: "Accueil trilingue",
-        duo3Desc: "Nous parlons espagnol, anglais et français pour faciliter l'accueil, l'orientation et les ventes auprès d'une clientèle locale et internationale.",
-        servicesTitle: "Comment nous renforçons votre activité",
-        servicesLead: "Nous adaptons notre soutien aux besoins concrets des cabañas, hôtels, restaurants, écoles de surf et commerces locaux.",
-        srv1Title: "Opérations et hospitalité",
-        srv1Desc: "Aide à l'accueil, coordination des arrivées et réservations, relation client directe et fluidité du service quotidien.",
-        srv2Title: "Ventes et présence digitale",
-        srv2Desc: "Meilleure visibilité sur Google Maps et les réseaux, réponses rapides sur WhatsApp, devis clairs et offres structurées.",
-        srv3Title: "Organisation administrative",
-        srv3Desc: "Suivi simple de caisse, gestion de stocks et routines claires pour alléger les tâches répétitives des responsables.",
-        exchangeTitle: "Modalités de collaboration (Décembre – Janvier)",
-        exchangeLead: "Nous privilégions des accords clairs et adaptés à la taille et au rythme de votre établissement.",
-        exLeftTitle: "Ce que nous apportons",
-        exLeftList: [
-          "Engagement, fiabilité et coordination fluide en binôme.",
-          "Soutien opérationnel quotidien et améliorations pratiques dès les premiers jours.",
-          "Échanges fluides avec la clientèle en espagnol, anglais et français."
+        ctaPackages: "Voir les 3 formules",
+        duoTitle: "Pourquoi un binôme est plus efficace qu'une seule personne",
+        duoLead: "En haute saison, les établissements côtiers perdent des ventes à cause de réponses tardives, de réservations mal suivies et de pics d'activité. Deux profils coordonnés assurent le quotidien tout en structurant ventes et suivi.",
+        duo1Title: "Continuité sans temps mort",
+        duo1Desc: "L'un gère l'accueil, les voyageurs, les tables ou les sorties pendant que l'autre organise messages, réservations, registres ou visibilité.",
+        duo1Tag: "Meilleure tenue en période de pointe",
+        duo2Title: "Exécution deux fois plus rapide",
+        duo2Desc: "Nous mettons en place en quelques jours ce qui prend des semaines seul : catalogues, réponses rapides, fiche carte et suivi de base.",
+        duo2Tag: "Résultats visibles dès la première semaine",
+        duo3Title: "Accueil ES / EN / FR",
+        duo3Desc: "Nous facilitons les échanges avec la clientèle locale et internationale pour améliorer l'expérience et conclure davantage.",
+        duo3Tag: "Moins de friction avec les visiteurs",
+        winsTitle: "Ce que nous mettons en place en 48 à 72 heures",
+        winsLead: "Nous ne venons pas simplement faire acte de présence : nous laissons des outils simples utiles au-delà de notre séjour.",
+        win1Title: "WhatsApp et réservations structurés",
+        win1Desc: "Réponses rapides claires, infos de tarifs/horaires et relances pour ne laisser aucun prospect sans réponse.",
+        win1Tag: "Livrable : trame de réponses + suivi",
+        win2Title: "Visibilité et offre plus lisibles",
+        win2Desc: "Mise à jour de la fiche Google Maps, menus ou catalogues numériques simples et offres faciles à réserver.",
+        win2Tag: "Livrable : fiche / catalogue à jour",
+        win3Title: "Suivi quotidien léger",
+        win3Desc: "Tableaux simples de caisse, mouvements ou stocks adaptés au rythme réel d'un établissement en bord de mer.",
+        win3Tag: "Livrable : fiche de suivi quotidienne",
+        packagesTitle: "3 formules de collaboration et d'accord",
+        packagesLead: "La Formule 1 prévoit 1 chambre pour le binôme ; les Formules 2 et 3 prévoient 2 chambres pour plus de confort ou d'espace. Dates, périmètre et rémunération sont convenus clairement à l'avance.",
+        p1Pill: "Formule 1 · Base Opérationnelle",
+        p1Title: "Soutien Quotidien + Gain Rapide",
+        p1Rooms: "Inclus : 1 chambre pour deux + repas",
+        p1List: [
+          "Soutien à l'accueil, relation client et organisation journalière.",
+          "Structuration WhatsApp, menu/catalogue numérique ou fiche carte.",
+          "Rémunération fixe modérée ou commission sur réservations/ventes conclues."
         ],
-        exRightTitle: "Ce que nous souhaitons convenir",
-        exRightList: [
-          "Hébergement / couchage pour nous deux.",
-          "Repas ou prise en charge alimentaire pendant la collaboration.",
-          "Rémunération fixe ou commission à négocier selon le périmètre."
+        p1Btn: "Voir la Formule 1",
+        p1Href: "https://wa.me/525660866306?text=Bonjour%20Donnato%20et%20Andrea%2C%20la%20Formule%201%20%281%20chambre%29%20nous%20int%C3%A9resse.",
+        p2Pill: "Formule 2 · La Plus Demandée",
+        p2Title: "Opérations + Développement Commercial",
+        p2Rooms: "Inclus : 2 chambres + repas",
+        p2List: [
+          "Coordination opérationnelle en binôme et accueil trilingue (ES/EN/FR).",
+          "Création d'offres/packs, relance commerciale et organisation caisse/stocks.",
+          "Rémunération fixe + commission liée aux réservations ou ventes générées."
         ],
-        contactTitle: "Discutons de votre projet",
-        contactLead: "Contactez-nous directement pour échanger sur les dates, vos besoins et les modalités à Chacahua.",
-        waHref: "https://wa.me/525660866306?text=Bonjour%20Donnato%20et%20Andrea%2C%20j%27aimerais%20discuter%20d%27une%20collaboration%20%C3%A0%20Chacahua.",
-        mailHref: "mailto:bridgedonnatousa@gmail.com?subject=Collaboration%20%C3%A0%20Chacahua%20%E2%80%94%20Donnato%20%26%20Andrea",
-        footerLeft: "Donnato & Andrea · Administration & Technologie (UNAM)"
+        p2Btn: "Voir la Formule 2",
+        p2Href: "https://wa.me/525660866306?text=Bonjour%20Donnato%20et%20Andrea%2C%20la%20Formule%202%20%282%20chambres%29%20nous%20int%C3%A9resse.",
+        p3Pill: "Formule 3 · Fort Impact",
+        p3Title: "Pilotage Global et Accélération",
+        p3Rooms: "Inclus : 2 chambres + repas",
+        p3List: [
+          "Appui de gestion, standardisation des routines et action commerciale soutenue.",
+          "Diagnostic rapide des ventes, offre digitale, packs/tarifs et suivi administratif.",
+          "Rémunération fixe plus élevée ou pourcentage/prime selon objectifs convenus."
+        ],
+        p3Btn: "Voir la Formule 3",
+        p3Href: "https://wa.me/525660866306?text=Bonjour%20Donnato%20et%20Andrea%2C%20la%20Formule%203%20%282%20chambres%29%20nous%20int%C3%A9resse.",
+        contactTitle: "Par quoi vaut-il mieux commencer cette saison ?",
+        contactLead: "Écrivez-nous avec le nom de votre établissement, votre lieu à Chacahua ou sur la côte d'Oaxaca, vos dates souhaitées et votre priorité (réservations, accueil, ventes ou suivi).",
+        waHref: "https://wa.me/525660866306?text=Bonjour%20Donnato%20et%20Andrea%2C%20j%27aimerais%20%C3%A9changer%20sur%20une%20collaboration%20%C3%A0%20Chacahua%20%2F%20c%C3%B4te%20d%27Oaxaca.",
+        mailHref: "mailto:bridgedonnatousa@gmail.com?subject=Collaboration%20%C3%A0%20Chacahua%20/%20C%C3%B4te%20d%27Oaxaca%20%E2%80%94%20Donnato%20%26%20Andrea",
+        footerLeft: "Donnato & Andrea · Administration & Technologie (UNAM)",
+        footerRight: "Chacahua & Côte d'Oaxaca · ES · EN · FR"
       }
     };
 
@@ -558,45 +780,72 @@
       document.documentElement.lang = t.langAttr;
       document.title = t.title;
 
+      document.getElementById("nav-wins").textContent = t.navWins;
+      document.getElementById("nav-packages").textContent = t.navPackages;
+      document.getElementById("nav-contact").textContent = t.navContact;
+
       document.getElementById("hero-badge").textContent = t.badge;
       document.getElementById("hero-title").textContent = t.heroTitle;
       document.getElementById("hero-sub").textContent = t.heroSub;
       document.getElementById("cta-whatsapp").textContent = t.ctaWa;
       document.getElementById("cta-whatsapp").href = t.waHref;
-      document.getElementById("cta-email").textContent = t.ctaMail;
-      document.getElementById("cta-email").href = t.mailHref;
+      document.getElementById("cta-packages").textContent = t.ctaPackages;
 
       document.getElementById("duo-title").textContent = t.duoTitle;
       document.getElementById("duo-lead").textContent = t.duoLead;
       document.getElementById("duo-1-title").textContent = t.duo1Title;
       document.getElementById("duo-1-desc").textContent = t.duo1Desc;
+      document.getElementById("duo-1-tag").textContent = t.duo1Tag;
       document.getElementById("duo-2-title").textContent = t.duo2Title;
       document.getElementById("duo-2-desc").textContent = t.duo2Desc;
+      document.getElementById("duo-2-tag").textContent = t.duo2Tag;
       document.getElementById("duo-3-title").textContent = t.duo3Title;
       document.getElementById("duo-3-desc").textContent = t.duo3Desc;
+      document.getElementById("duo-3-tag").textContent = t.duo3Tag;
 
-      document.getElementById("services-title").textContent = t.servicesTitle;
-      document.getElementById("services-lead").textContent = t.servicesLead;
-      document.getElementById("srv-1-title").textContent = t.srv1Title;
-      document.getElementById("srv-1-desc").textContent = t.srv1Desc;
-      document.getElementById("srv-2-title").textContent = t.srv2Title;
-      document.getElementById("srv-2-desc").textContent = t.srv2Desc;
-      document.getElementById("srv-3-title").textContent = t.srv3Title;
-      document.getElementById("srv-3-desc").textContent = t.srv3Desc;
+      document.getElementById("wins-title").textContent = t.winsTitle;
+      document.getElementById("wins-lead").textContent = t.winsLead;
+      document.getElementById("win-1-title").textContent = t.win1Title;
+      document.getElementById("win-1-desc").textContent = t.win1Desc;
+      document.getElementById("win-1-tag").textContent = t.win1Tag;
+      document.getElementById("win-2-title").textContent = t.win2Title;
+      document.getElementById("win2-desc").textContent = t.win2Desc;
+      document.getElementById("win-2-tag").textContent = t.win2Tag;
+      document.getElementById("win-3-title").textContent = t.win3Title;
+      document.getElementById("win-3-desc").textContent = t.win3Desc;
+      document.getElementById("win-3-tag").textContent = t.win3Tag;
 
-      document.getElementById("exchange-title").textContent = t.exchangeTitle;
-      document.getElementById("exchange-lead").textContent = t.exchangeLead;
-      document.getElementById("ex-left-title").textContent = t.exLeftTitle;
-      renderList("ex-left-list", t.exLeftList);
-      document.getElementById("ex-right-title").textContent = t.exRightTitle;
-      renderList("ex-right-list", t.exRightList);
+      document.getElementById("packages-title").textContent = t.packagesTitle;
+      document.getElementById("packages-lead").textContent = t.packagesLead;
+
+      document.getElementById("p1-pill").textContent = t.p1Pill;
+      document.getElementById("p1-title").textContent = t.p1Title;
+      document.getElementById("p1-rooms").textContent = t.p1Rooms;
+      renderList("p1-list", t.p1List);
+      document.getElementById("p1-btn").textContent = t.p1Btn;
+      document.getElementById("p1-btn").href = t.p1Href;
+
+      document.getElementById("p2-pill").textContent = t.p2Pill;
+      document.getElementById("p2-title").textContent = t.p2Title;
+      document.getElementById("p2-rooms").textContent = t.p2Rooms;
+      renderList("p2-list", t.p2List);
+      document.getElementById("p2-btn").textContent = t.p2Btn;
+      document.getElementById("p2-btn").href = t.p2Href;
+
+      document.getElementById("p3-pill").textContent = t.p3Pill;
+      document.getElementById("p3-title").textContent = t.p3Title;
+      document.getElementById("p3-rooms").textContent = t.p3Rooms;
+      renderList("p3-list", t.p3List);
+      document.getElementById("p3-btn").textContent = t.p3Btn;
+      document.getElementById("p3-btn").href = t.p3Href;
 
       document.getElementById("contact-title").textContent = t.contactTitle;
       document.getElementById("contact-lead").textContent = t.contactLead;
-      document.getElementById("link-wa").textContent = `WhatsApp: +52 56 6086 6306`;
+      document.getElementById("link-wa").textContent = "WhatsApp: +52 56 6086 6306";
       document.getElementById("link-wa").href = t.waHref;
       document.getElementById("link-mail").href = t.mailHref;
       document.getElementById("footer-left").textContent = t.footerLeft;
+      document.getElementById("footer-right").textContent = t.footerRight;
 
       buttons.forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === lang);
