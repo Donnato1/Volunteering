@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donnato &amp; Andrea — Operación, Hospitalidad y Crecimiento Digital</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --ink: #162226;
+      --muted: #4e6369;
+      --accent: #0f6e68;
+      --accent-dark: #0a4e4a;
+      --accent-soft: #e6f3f2;
+      --border: #dce5e4;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(22, 34, 38, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .hero {
+      padding: 56px 0 44px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+      max-width: 780px;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f0f4f3;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .list-clean {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .list-clean li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .list-clean li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 38px;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">Donnato &amp; Andrea</a>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge" id="hero-badge">Chacahua · Diciembre – Enero · ES / EN / FR</span>
+        <h1 id="hero-title">Operación, hospitalidad y crecimiento digital para tu negocio en pareja.</h1>
+        <p class="hero-sub" id="hero-sub">
+          Somos Donnato y Andrea, licenciados en Administración y estudiantes de posgrado en Administración de la Tecnología en la UNAM. Colaboramos con negocios de hospitalidad, turismo y servicios en Chacahua para resolver la operación diaria y mejorar ventas y organización.
+        </p>
+        <div class="cta-row">
+          <a
+            id="cta-whatsapp"
+            class="btn btn-primary"
+            href="https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20vi%20su%20p%C3%A1gina%20y%20nos%20interesa%20platicar%20sobre%20una%20colaboraci%C3%B3n%20en%20Chacahua."
+            target="_blank"
+            rel="noopener noreferrer"
+          >Escribir por WhatsApp</a>
+          <a
+            id="cta-email"
+            class="btn btn-secondary"
+            href="mailto:bridgedonnatousa@gmail.com?subject=Colaboraci%C3%B3n%20en%20Chacahua%20%E2%80%94%20Donnato%20%26%20Andrea"
+          >Enviar correo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="duo">
+      <div class="container">
+        <h2 class="section-title" id="duo-title">Por qué trabajar con nosotros en pareja</h2>
+        <p class="section-lead" id="duo-lead">
+          En temporada alta, sumar dos perfiles coordinados evita cuellos de botella y mantiene el ritmo tanto en piso como en la parte administrativa y digital.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3 id="duo-1-title">Cobertura continua</h3>
+            <p id="duo-1-desc">Repartimos turnos y frentes de trabajo para que la atención a huéspedes o clientes no se detenga mientras ordenamos reservas, inventarios o mensajes.</p>
+          </article>
+          <article class="card">
+            <h3 id="duo-2-title">Ejecución rápida</h3>
+            <p id="duo-2-desc">Avanzamos al doble en tareas prácticas de corto plazo: menús o catálogos digitales, ficha en Google Maps, seguimiento por WhatsApp y orden de registros.</p>
+          </article>
+          <article class="card">
+            <h3 id="duo-3-title">Atención trilingüe</h3>
+            <p id="duo-3-desc">Nos comunicamos en español, inglés y francés para apoyar la recepción, orientación y cierre de ventas con visitantes locales e internacionales.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title" id="services-title">Cómo podemos sumar a tu negocio</h2>
+        <p class="section-lead" id="services-lead">
+          Adaptamos nuestro apoyo a las necesidades reales de cabañas, hoteles, restaurantes, escuelas de surf y proyectos locales.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3 id="srv-1-title">Operación y hospitalidad</h3>
+            <p id="srv-1-desc">Apoyo en recepción, coordinación de llegadas y reservas, atención directa a visitantes y orden en el flujo diario del servicio.</p>
+          </article>
+          <article class="card">
+            <h3 id="srv-2-title">Ventas y presencia digital</h3>
+            <p id="srv-2-desc">Mejora de visibilidad en Google Maps y redes, respuestas ágiles por WhatsApp, cotizaciones ordenadas y paquetes o propuestas comerciales claras.</p>
+          </article>
+          <article class="card">
+            <h3 id="srv-3-title">Control y orden administrativo</h3>
+            <p id="srv-3-desc">Organización de control de caja, inventarios y flujos sencillos para que los responsables dediquen menos horas a tareas repetitivas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="exchange">
+      <div class="container">
+        <h2 class="section-title" id="exchange-title">Esquema de colaboración (Diciembre – Enero)</h2>
+        <p class="section-lead" id="exchange-lead">
+          Buscamos acuerdos claros, transparentes y adaptados al tamaño y dinámica de cada negocio.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <h3 id="ex-left-title">Lo que ofrecemos</h3>
+            <ul class="list-clean" id="ex-left-list">
+              <li>Compromiso, responsabilidad y coordinación como dupla.</li>
+              <li>Apoyo operativo diario más mejoras prácticas desde los primeros días.</li>
+              <li>Trato cercano con clientes en español, inglés y francés.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 id="ex-right-title">Lo que buscamos acordar</h3>
+            <ul class="list-clean" id="ex-right-list">
+              <li>Espacio para dormir / hospedaje para ambos.</li>
+              <li>Alimentos o apoyo de comidas durante la colaboración.</li>
+              <li>Compensación monetaria base o comisión a negociar según alcance.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2 class="section-title" id="contact-title">Platicamos sobre tu negocio</h2>
+            <p class="section-lead" id="contact-lead" style="margin-bottom: 0;">
+              Escríbenos directamente para revisar fechas, necesidades y esquema de colaboración en Chacahua.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a
+              id="link-wa"
+              class="btn btn-primary"
+              href="https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20me%20gustar%C3%ADa%20platicar%20sobre%20colaborar%20en%20Chacahua."
+              target="_blank"
+              rel="noopener noreferrer"
+            >WhatsApp: +52 56 6086 6306</a>
+            <a
+              id="link-mail"
+              class="btn btn-secondary"
+              href="mailto:bridgedonnatousa@gmail.com?subject=Colaboraci%C3%B3n%20en%20Chacahua%20%E2%80%94%20Donnato%20%26%20Andrea"
+            >bridgedonnatousa@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; width:100%;">
+      <span id="footer-left">Donnato &amp; Andrea · Administración &amp; Tecnología (UNAM)</span>
+      <span id="footer-right">ES · EN · FR</span>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      es: {
+        langAttr: "es",
+        title: "Donnato & Andrea — Operación, Hospitalidad y Crecimiento Digital",
+        badge: "Chacahua · Diciembre – Enero · ES / EN / FR",
+        heroTitle: "Operación, hospitalidad y crecimiento digital para tu negocio en pareja.",
+        heroSub: "Somos Donnato y Andrea, licenciados en Administración y estudiantes de posgrado en Administración de la Tecnología en la UNAM. Colaboramos con negocios de hospitalidad, turismo y servicios en Chacahua para resolver la operación diaria y mejorar ventas y organización.",
+        ctaWa: "Escribir por WhatsApp",
+        ctaMail: "Enviar correo",
+        duoTitle: "Por qué trabajar con nosotros en pareja",
+        duoLead: "En temporada alta, sumar dos perfiles coordinados evita cuellos de botella y mantiene el ritmo tanto en piso como en la parte administrativa y digital.",
+        duo1Title: "Cobertura continua",
+        duo1Desc: "Repartimos turnos y frentes de trabajo para que la atención a huéspedes o clientes no se detenga mientras ordenamos reservas, inventarios o mensajes.",
+        duo2Title: "Ejecución rápida",
+        duo2Desc: "Avanzamos al doble en tareas prácticas de corto plazo: menús o catálogos digitales, ficha en Google Maps, seguimiento por WhatsApp y orden de registros.",
+        duo3Title: "Atención trilingüe",
+        duo3Desc: "Nos comunicamos en español, inglés y francés para apoyar la recepción, orientación y cierre de ventas con visitantes locales e internacionales.",
+        servicesTitle: "Cómo podemos sumar a tu negocio",
+        servicesLead: "Adaptamos nuestro apoyo a las necesidades reales de cabañas, hoteles, restaurantes, escuelas de surf y proyectos locales.",
+        srv1Title: "Operación y hospitalidad",
+        srv1Desc: "Apoyo en recepción, coordinación de llegadas y reservas, atención directa a visitantes y orden en el flujo diario del servicio.",
+        srv2Title: "Ventas y presencia digital",
+        srv2Desc: "Mejora de visibilidad en Google Maps y redes, respuestas ágiles por WhatsApp, cotizaciones ordenadas y paquetes o propuestas comerciales claras.",
+        srv3Title: "Control y orden administrativo",
+        srv3Desc: "Organización de control de caja, inventarios y flujos sencillos para que los responsables dediquen menos horas a tareas repetitivas.",
+        exchangeTitle: "Esquema de colaboración (Diciembre – Enero)",
+        exchangeLead: "Buscamos acuerdos claros, transparentes y adaptados al tamaño y dinámica de cada negocio.",
+        exLeftTitle: "Lo que ofrecemos",
+        exLeftList: [
+          "Compromiso, responsabilidad y coordinación como dupla.",
+          "Apoyo operativo diario más mejoras prácticas desde los primeros días.",
+          "Trato cercano con clientes en español, inglés y francés."
+        ],
+        exRightTitle: "Lo que buscamos acordar",
+        exRightList: [
+          "Espacio para dormir / hospedaje para ambos.",
+          "Alimentos o apoyo de comidas durante la colaboración.",
+          "Compensación monetaria base o comisión a negociar según alcance."
+        ],
+        contactTitle: "Platicamos sobre tu negocio",
+        contactLead: "Escríbenos directamente para revisar fechas, necesidades y esquema de colaboración en Chacahua.",
+        waHref: "https://wa.me/525660866306?text=Hola%20Donnato%20y%20Andrea%2C%20me%20gustar%C3%ADa%20platicar%20sobre%20colaborar%20en%20Chacahua.",
+        mailHref: "mailto:bridgedonnatousa@gmail.com?subject=Colaboraci%C3%B3n%20en%20Chacahua%20%E2%80%94%20Donnato%20%26%20Andrea",
+        footerLeft: "Donnato & Andrea · Administración & Tecnología (UNAM)"
+      },
+      en: {
+        langAttr: "en",
+        title: "Donnato & Andrea — Operations, Hospitality & Digital Growth",
+        badge: "Chacahua · December – January · ES / EN / FR",
+        heroTitle: "Operations, hospitality, and digital growth for your business as a duo.",
+        heroSub: "We are Donnato and Andrea, graduates in Business Administration and graduate students in Technology Management at UNAM. We partner with hospitality, tourism, and local service businesses in Chacahua to support daily operations and improve sales and organization.",
+        ctaWa: "Message on WhatsApp",
+        ctaMail: "Send email",
+        duoTitle: "Why partner with us as a duo",
+        duoLead: "During peak season, two coordinated teammates prevent bottlenecks and keep service, administration, and digital outreach moving smoothly.",
+        duo1Title: "Continuous coverage",
+        duo1Desc: "We split shifts and workstreams so guest or customer care never pauses while we organize bookings, inventory, or messages.",
+        duo2Title: "Fast execution",
+        duo2Desc: "We move twice as fast on practical short-term wins: digital menus or catalogs, Google Maps setup, WhatsApp follow-up, and clean records.",
+        duo3Title: "Trilingual support",
+        duo3Desc: "We speak Spanish, English, and French to assist with front desk reception, guest guidance, and conversions for local and international visitors.",
+        servicesTitle: "How we add value to your business",
+        servicesLead: "We tailor our support to the real needs of cabins, hotels, restaurants, surf schools, and local ventures.",
+        srv1Title: "Operations & hospitality",
+        srv1Desc: "Support at reception, arrival and reservation coordination, direct guest care, and smoother daily service flow.",
+        srv2Title: "Sales & digital presence",
+        srv2Desc: "Better visibility on Google Maps and social channels, fast WhatsApp replies, structured quotes, and clear offers or packages.",
+        srv3Title: "Administrative organization",
+        srv3Desc: "Practical cash tracking, inventory order, and simple workflows so owners spend less time on repetitive tasks.",
+        exchangeTitle: "Collaboration terms (December – January)",
+        exchangeLead: "We look for clear, fair arrangements tailored to your business size and daily pace.",
+        exLeftTitle: "What we bring",
+        exLeftList: [
+          "Commitment, reliability, and seamless duo coordination.",
+          "Hands-on daily operational help plus practical improvements from day one.",
+          "Welcoming guest communication in Spanish, English, and French."
+        ],
+        exRightTitle: "What we look to agree on",
+        exRightList: [
+          "Accommodation / place to sleep for both of us.",
+          "Meals or food support during our stay.",
+          "Base monetary pay or commission to be agreed based on scope."
+        ],
+        contactTitle: "Let's talk about your business",
+        contactLead: "Reach out directly to discuss dates, needs, and collaboration terms in Chacahua.",
+        waHref: "https://wa.me/525660866306?text=Hello%20Donnato%20and%20Andrea%2C%20I%20would%20like%20to%20talk%20about%20collaborating%20in%20Chacahua.",
+        mailHref: "mailto:bridgedonnatousa@gmail.com?subject=Collaboration%20in%20Chacahua%20%E2%80%94%20Donnato%20%26%20Andrea",
+        footerLeft: "Donnato & Andrea · Administration & Technology (UNAM)"
+      },
+      fr: {
+        langAttr: "fr",
+        title: "Donnato & Andrea — Opérations, Hospitalité et Croissance Digitale",
+        badge: "Chacahua · Décembre – Janvier · ES / EN / FR",
+        heroTitle: "Opérations, hospitalité et croissance digitale pour votre activité en binôme.",
+        heroSub: "Nous sommes Donnato et Andrea, diplômés en Administration et étudiants en master de Gestion de la Technologie à l'UNAM. Nous collaborons avec des hébergements, restaurants, écoles de surf et projets locaux à Chacahua pour soutenir le quotidien et renforcer ventes et organisation.",
+        ctaWa: "Écrire sur WhatsApp",
+        ctaMail: "Envoyer un e-mail",
+        duoTitle: "Pourquoi collaborer avec nous en binôme",
+        duoLead: "En haute saison, deux profils coordonnés évitent les blocages et maintiennent le rythme sur le terrain comme sur l'organisation et le numérique.",
+        duo1Title: "Couverture continue",
+        duo1Desc: "Nous répartissons les horaires et les tâches afin que l'accueil reste fluide pendant que nous structurons réservations, stocks ou messages.",
+        duo2Title: "Exécution rapide",
+        duo2Desc: "Nous avançons deux fois plus vite sur des améliorations concrètes : menus ou catalogues numériques, fiche Google Maps, suivi WhatsApp et organisation.",
+        duo3Title: "Accueil trilingue",
+        duo3Desc: "Nous parlons espagnol, anglais et français pour faciliter l'accueil, l'orientation et les ventes auprès d'une clientèle locale et internationale.",
+        servicesTitle: "Comment nous renforçons votre activité",
+        servicesLead: "Nous adaptons notre soutien aux besoins concrets des cabañas, hôtels, restaurants, écoles de surf et commerces locaux.",
+        srv1Title: "Opérations et hospitalité",
+        srv1Desc: "Aide à l'accueil, coordination des arrivées et réservations, relation client directe et fluidité du service quotidien.",
+        srv2Title: "Ventes et présence digitale",
+        srv2Desc: "Meilleure visibilité sur Google Maps et les réseaux, réponses rapides sur WhatsApp, devis clairs et offres structurées.",
+        srv3Title: "Organisation administrative",
+        srv3Desc: "Suivi simple de caisse, gestion de stocks et routines claires pour alléger les tâches répétitives des responsables.",
+        exchangeTitle: "Modalités de collaboration (Décembre – Janvier)",
+        exchangeLead: "Nous privilégions des accords clairs et adaptés à la taille et au rythme de votre établissement.",
+        exLeftTitle: "Ce que nous apportons",
+        exLeftList: [
+          "Engagement, fiabilité et coordination fluide en binôme.",
+          "Soutien opérationnel quotidien et améliorations pratiques dès les premiers jours.",
+          "Échanges fluides avec la clientèle en espagnol, anglais et français."
+        ],
+        exRightTitle: "Ce que nous souhaitons convenir",
+        exRightList: [
+          "Hébergement / couchage pour nous deux.",
+          "Repas ou prise en charge alimentaire pendant la collaboration.",
+          "Rémunération fixe ou commission à négocier selon le périmètre."
+        ],
+        contactTitle: "Discutons de votre projet",
+        contactLead: "Contactez-nous directement pour échanger sur les dates, vos besoins et les modalités à Chacahua.",
+        waHref: "https://wa.me/525660866306?text=Bonjour%20Donnato%20et%20Andrea%2C%20j%27aimerais%20discuter%20d%27une%20collaboration%20%C3%A0%20Chacahua.",
+        mailHref: "mailto:bridgedonnatousa@gmail.com?subject=Collaboration%20%C3%A0%20Chacahua%20%E2%80%94%20Donnato%20%26%20Andrea",
+        footerLeft: "Donnato & Andrea · Administration & Technologie (UNAM)"
+      }
+    };
+
+    const buttons = document.querySelectorAll(".lang-btn");
+
+    function renderList(elId, items) {
+      const el = document.getElementById(elId);
+      el.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+    }
+
+    function setLanguage(lang) {
+      const t = translations[lang] || translations.es;
+      document.documentElement.lang = t.langAttr;
+      document.title = t.title;
+
+      document.getElementById("hero-badge").textContent = t.badge;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("cta-whatsapp").textContent = t.ctaWa;
+      document.getElementById("cta-whatsapp").href = t.waHref;
+      document.getElementById("cta-email").textContent = t.ctaMail;
+      document.getElementById("cta-email").href = t.mailHref;
+
+      document.getElementById("duo-title").textContent = t.duoTitle;
+      document.getElementById("duo-lead").textContent = t.duoLead;
+      document.getElementById("duo-1-title").textContent = t.duo1Title;
+      document.getElementById("duo-1-desc").textContent = t.duo1Desc;
+      document.getElementById("duo-2-title").textContent = t.duo2Title;
+      document.getElementById("duo-2-desc").textContent = t.duo2Desc;
+      document.getElementById("duo-3-title").textContent = t.duo3Title;
+      document.getElementById("duo-3-desc").textContent = t.duo3Desc;
+
+      document.getElementById("services-title").textContent = t.servicesTitle;
+      document.getElementById("services-lead").textContent = t.servicesLead;
+      document.getElementById("srv-1-title").textContent = t.srv1Title;
+      document.getElementById("srv-1-desc").textContent = t.srv1Desc;
+      document.getElementById("srv-2-title").textContent = t.srv2Title;
+      document.getElementById("srv-2-desc").textContent = t.srv2Desc;
+      document.getElementById("srv-3-title").textContent = t.srv3Title;
+      document.getElementById("srv-3-desc").textContent = t.srv3Desc;
+
+      document.getElementById("exchange-title").textContent = t.exchangeTitle;
+      document.getElementById("exchange-lead").textContent = t.exchangeLead;
+      document.getElementById("ex-left-title").textContent = t.exLeftTitle;
+      renderList("ex-left-list", t.exLeftList);
+      document.getElementById("ex-right-title").textContent = t.exRightTitle;
+      renderList("ex-right-list", t.exRightList);
+
+      document.getElementById("contact-title").textContent = t.contactTitle;
+      document.getElementById("contact-lead").textContent = t.contactLead;
+      document.getElementById("link-wa").textContent = `WhatsApp: +52 56 6086 6306`;
+      document.getElementById("link-wa").href = t.waHref;
+      document.getElementById("link-mail").href = t.mailHref;
+      document.getElementById("footer-left").textContent = t.footerLeft;
+
+      buttons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+  </script>
+</body>
+</html>
